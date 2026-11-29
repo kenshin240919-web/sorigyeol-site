@@ -49,6 +49,14 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'window-glazing-sound-insulation': [{
+    file: 'window-leak-stc-loss.svg', after: 5,
+    alt: '창 틈새로 새는 공기량이 늘수록 STC가 깎이는 양. 같은 틈새에서 밀폐 STC 40 창이 STC 30 창보다 더 많이 깎인다',
+    caption: '계산 예시: NRC CBD-240의 어림식 STC 감소량 = 10 log[1 + 0.012 × (L ÷ S) × 10^(STC ÷ 10)]에 밀폐 STC 30·35·40을 넣어 그렸어요. L은 75Pa에서 새는 공기량(L/s), S는 창 면적(m²)이에요.',
+    svg: chart({title: '같은 틈새라도 성능 좋은 창이 더 많이 깎여요', x: [0, 0.2], y: [0, 14], xTicks: [0, 0.05, 0.1, 0.15, 0.2].map(v => [v]), yTicks: [0, 2, 4, 6, 8, 10, 12, 14], xLabel: '창 면적당 새는 공기량 L/S (L/s·m², 75Pa)', yLabel: 'STC 감소량',
+      series: [[30, C.teal], [35, C.amber], [40, C.navy]].map(([s, color]) => ({label: '밀폐 STC ' + s, color, pts: range(0, 0.2, 0.005).map(r => [r, 10 * Math.log10(1 + 0.012 * r * 10 ** (s / 10))])})),
+      notes: [[0.05, 8.5, 'STC 40 → 약 8 감소', 'end'], [0.05, 2.0, 'STC 30 → 약 2 감소', 'end']]})
+  }],
   'ear-barotrauma-flying': [{
     file: 'cabin-altitude-pressure.svg', after: 1,
     alt: '고도에 따른 기압. 해수면 약 101kPa, 6,000피트(1,830m) 약 81kPa, 8,000피트(2,440m) 약 75kPa',
