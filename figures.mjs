@@ -49,6 +49,14 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'ear-barotrauma-flying': [{
+    file: 'cabin-altitude-pressure.svg', after: 1,
+    alt: '고도에 따른 기압. 해수면 약 101kPa, 6,000피트(1,830m) 약 81kPa, 8,000피트(2,440m) 약 75kPa',
+    caption: '계산 예시: NASA 글렌연구센터 대류권 근사식 p = 101.29 × [(T + 273.1) ÷ 288.08]^5.256, T = 15.04 − 0.00649 × h로 그렸어요. 8,000피트는 14 CFR 25.841의 기내 기압 고도 상한이에요.',
+    svg: chart({title: '고도가 오르면 기압이 내려가요 (기내 상한 8,000피트)', x: [0, 3000], y: [65, 105], xTicks: [0, 500, 1000, 1500, 2000, 2500, 3000].map(v => [v]), yTicks: [65, 70, 75, 80, 85, 90, 95, 100, 105], xLabel: '고도 (m)', yLabel: '기압 (kPa)',
+      series: [{label: '표준 대기 근사식', color: C.navy, pts: range(0, 3000, 50).map(h => [h, 101.29 * ((15.04 - 0.00649 * h + 273.1) / 288.08) ** 5.256])}],
+      notes: [[0, 101.4, '해수면 약 101kPa'], [1829, 81.3, '6,000피트 약 81kPa'], [2440, 75.3, '8,000피트 약 75kPa', 'end']]})
+  }],
   'white-pink-brown-noise': [{
     file: 'noise-color-spectrum.svg', after: 1,
     alt: '1,000Hz를 0dB로 맞춘 1Hz당 상대 레벨. 백색소음은 평평하고, 핑크 노이즈는 20Hz에서 약 +17dB, 20kHz에서 약 −13dB, 브라운 노이즈는 20Hz에서 약 +34dB, 20kHz에서 약 −26dB',
