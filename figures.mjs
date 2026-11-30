@@ -49,6 +49,13 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'timbre-harmonics': [{
+    file: 'sawtooth-square-harmonics.svg', after: 2,
+    alt: '기본음을 100으로 둔 배음 크기. 톱니파는 1~6번 배음이 100, 50, 33, 25, 20, 17이고, 사각파는 100, 0, 33, 0, 20, 0으로 홀수 배음만 있다',
+    caption: '계산 예시: 푸리에 급수에서 톱니파의 n번 배음 크기는 1/n, 사각파는 홀수 n에서만 1/n(짝수는 0)이에요. 기본음을 100으로 맞춰 반올림했어요.',
+    svg: bars({w: 900, title: '같은 높이, 다른 배음: 톱니파와 사각파', labels: ['톱니파', '사각파'], max: 100,
+      groups: [1, 2, 3, 4, 5, 6].map(k => [k === 1 ? '1번 (기본음)' : k + '번 배음', Math.round(100 / k), k % 2 ? Math.round(100 / k) : 0])})
+  }],
   'window-glazing-sound-insulation': [{
     file: 'window-leak-stc-loss.svg', after: 5,
     alt: '창 틈새로 새는 공기량이 늘수록 STC가 깎이는 양. 같은 틈새에서 밀폐 STC 40 창이 STC 30 창보다 더 많이 깎인다',
