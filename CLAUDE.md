@@ -8,6 +8,7 @@
   형식: slug, cat('소리의 원리'|'청각과 건강'|'공간과 소리'), icon('wave'|'ear'|'room'), title, desc, time, published/modified/reviewed, lead, note, sections([소제목, 본문], 본문 문단은 `\n\n`), extra(정리표 HTML), faq, sources([이름, URL]).
 - `figures.mjs`: 글에 들어가는 그림. `chart()`로 식이나 기준값에서 직접 그린 SVG, 또는 `src: '/images/…png'`로 직접 캡처한 화면. `after`는 몇 번째 소제목 뒤에 넣을지(0부터).
 - `shots.mjs`: 데시벨 계산기 화면을 Playwright로 캡처해 `images/`에 저장(미리보기 서버 8799 필요). Playwright는 `D:\guidejung\toss-src\tools\node_modules`를 빌려 씁니다.
+- `audit.mjs`: 공개 사이트 점검(`node audit.mjs`) — 깨진 링크·제목·대표 주소·애드센스 코드·ads.txt·사이트맵 누락.
 - `tool.js`: 데시벨 계산기(두 소리 합치기, 거리 감쇠, NIOSH 노출 시간).
 - 빌드: `node build.mjs && node optimize.mjs` → `dist/` (git에는 안 올림, Actions가 빌드). 페이지·사이트맵(xml·html)·RSS·ads.txt·CNAME·.nojekyll·애드센스 코드가 자동으로 들어갑니다.
 - 미리보기: `NO_BASE=1 node optimize.mjs` 뒤 `python -m http.server 8799 --directory dist`
