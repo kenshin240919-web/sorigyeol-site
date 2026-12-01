@@ -49,6 +49,13 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'construction-noise-regulation-standard': [{
+    file: 'construction-noise-limits-by-time.svg', after: 3,
+    alt: '공사장 생활소음 규제기준 막대그래프. 가 지역은 아침·저녁 60, 주간 65, 주간 작업 3시간 초과 6시간 이하 70, 3시간 이하 75, 야간 50dB(A). 나 지역은 65, 70, 75, 80, 50dB(A)',
+    caption: '소음·진동관리법 시행규칙 별표 8의 공사장 기준을 옮겼어요. 주간 짧은 작업 막대는 비고에 따라 특정공사 사전신고 대상 장비를 쓰는 작업시간이 하루 3시간 초과 6시간 이하면 +5dB, 3시간 이하면 +10dB을 주간 기준에 더한 값이에요. 공휴일 −5dB, 발파 +10dB 보정은 넣지 않았어요.',
+    svg: bars({w: 900, title: "공사장 소음 규제기준 (dB(A) 이하)", labels: ['가 지역', '나 지역'], max: 90,
+      groups: [['아침·저녁', 60, 65], ['주간', 65, 70], ['주간 3~6시간 작업', 70, 75], ['주간 3시간 이하 작업', 75, 80], ['야간', 50, 50]]})
+  }],
   'presbycusis-age-related-hearing-loss': [{
     file: 'hearing-loss-prevalence-by-source.svg', after: 2,
     alt: '자료별 난청 비율 막대그래프. 미국 성인 자가 보고 약 15%, WHO 60세 넘은 사람 중 35dB 초과 난청 25% 넘음, 미국 65~74세 약 33%, 국내 65세 이상 6분법 37.8%, 미국 75세 넘은 사람 거의 절반(약 50%)',
