@@ -8,6 +8,7 @@
   형식: slug, cat('소리의 원리'|'청각과 건강'|'공간과 소리'), icon('wave'|'ear'|'room'), title, desc, time, published/modified/reviewed, lead, note, sections([소제목, 본문], 본문 문단은 `\n\n`), extra(정리표 HTML), faq, sources([이름, URL]).
 - `figures.mjs`: 글에 들어가는 그림. `chart()`로 식이나 기준값에서 직접 그린 SVG, 또는 `src: '/images/…png'`로 직접 캡처한 화면. `after`는 몇 번째 소제목 뒤에 넣을지(0부터).
 - `shots.mjs`: 데시벨 계산기 화면을 Playwright로 캡처해 `images/`에 저장(미리보기 서버 8799 필요). Playwright는 `D:\guidejung\toss-src\tools\node_modules`를 빌려 씁니다.
+- `quality.mjs`: 발행 전 글 품질 검사(`node quality.mjs <slug>`). 자료를 옮겨 읽는 문장 비율(10% 이하), 본문 안 관련 글 링크(2개 이상), note 출처 나열, 출처 수, 분량을 봅니다. slug 없이 실행하면 전체 요약.
 - `audit.mjs`: 공개 사이트 점검(`node audit.mjs`) — 깨진 링크·제목·대표 주소·애드센스 코드·ads.txt·사이트맵 누락.
 - `tool.js`: 데시벨 계산기(두 소리 합치기, 거리 감쇠, NIOSH 노출 시간).
 - 빌드: `node build.mjs && node optimize.mjs` → `dist/` (git에는 안 올림, Actions가 빌드). 페이지·사이트맵(xml·html)·RSS·ads.txt·CNAME·.nojekyll·애드센스 코드가 자동으로 들어갑니다.
@@ -20,8 +21,9 @@
 - 도메인 설정: config.mjs ORIGIN이 도메인이면 BASE가 비고 CNAME이 생김 → Pages 커스텀 도메인 설정 → Cloudflare DNS: A 레코드 4개(185.199.108.153 / 109 / 110 / 111) + `www` CNAME → `kenshin240919-web.github.io`, 프록시 끔(DNS only) → HTTPS 인증서·강제 적용 확인. **애드센스는 하위 경로 주소를 받지 않음. 도메인을 바꾸면 ads.txt가 새 도메인 루트에 있는지 확인.**
 
 ## 매일 자동 발행
-- Claude 데스크톱 예약 작업 **`sorigyeol-daily-post`**(매일 09:00·15:00, 실행마다 1편, 하루 최대 2편 — 2026-11-16 사용자 지시). 지시문: `C:\Users\User\.claude\scheduled-tasks\sorigyeol-daily-post\SKILL.md`. 앱이 꺼져 있으면 다음에 켤 때 실행됩니다.
-- 오늘 날짜 글이 이미 2편이면 발행하지 않습니다. 발행일은 항상 실제 작성일이며 날짜를 앞당기거나 소급하지 않습니다.
+- Claude 데스크톱 예약 작업 **`sorigyeol-daily-post`**(**월·수·금 09:00, 실행마다 1편, 하루 1편·주 3편까지** — 2026-12-02 사용자 지시: 횟수를 줄이고 품질을 더 신경 씀. 그전에는 매일 2편). 지시문: `C:\Users\User\.claude\scheduled-tasks\sorigyeol-daily-post\SKILL.md`. 앱이 꺼져 있으면 다음에 켤 때 실행됩니다.
+- 품질 기준: 실제로 읽은 공식 자료 3곳 이상(한국 기준이 있는 주제는 한국 자료 포함), 숫자마다 출처 대조, 계산 예시·판단표, 발행 전 자체 검수.
+- 오늘 이미 1편이 있거나 이번 주(월~일) 3편이면 발행하지 않습니다. 발행일은 항상 실제 작성일이며 날짜를 앞당기거나 소급하지 않습니다.
 
 ## 지킬 것
 - 공식·공신력 있는 출처(WHO, NIH/NIDCD, CDC/NIOSH, 질병관리청, 국가법령정보센터, 환경부, 대학·학회)를 직접 읽고 확인한 내용만 씁니다. `sources`에는 실제로 읽은 URL만.
