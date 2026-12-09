@@ -49,6 +49,13 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'newborn-hearing-screening-refer': [{
+    file: 'newborn-hearing-screening-refer-rates.svg', after: 1,
+    alt: '국내 신생아 청각선별검사 재검 비율 막대그래프. 건강한 아기는 AABR 1.1%, AOAE 2.9%. 신생아집중치료실 5일 이상 입원 아기는 AABR 6.8%, AOAE 11.3%',
+    caption: '2010~2018년 국내 신생아 청각선별검사 시범사업 자료 52만 4,371명(Chang 외, 2020, PLoS One 표 2)의 재검 비율을 옮겨 그렸어요. 건강한 아기에는 집중치료실 입원이 5일 미만인 아기도 들어가요.',
+    svg: bars({w: 900, title: '선별검사 방법별 재검 비율 (%, 국내 2010~2018년)', labels: ['AABR', 'AOAE'], max: 20,
+      groups: [['건강한 아기', 1.1, 2.9], ['집중치료실 5일 이상', 6.8, 11.3]]})
+  }],
   'construction-noise-regulation-standard': [{
     file: 'construction-noise-limits-by-time.svg', after: 3,
     alt: '공사장 생활소음 규제기준 막대그래프. 가 지역은 아침·저녁 60, 주간 65, 주간 작업 3시간 초과 6시간 이하 70, 3시간 이하 75, 야간 50dB(A). 나 지역은 65, 70, 75, 80, 50dB(A)',
