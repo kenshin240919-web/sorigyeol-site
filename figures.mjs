@@ -49,6 +49,17 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'background-noise-correction': [{
+    file: 'background-noise-correction-same-57db.svg', after: 3,
+    alt: '켰을 때 값이 57dB(A)로 같을 때 배경소음도에 따른 실외기 소리 그래프. 배경 47 이하면 57, 50이면 56.0, 52면 55.3, 54면 54.0dB(A)로 내려가 주간 기준 55 아래로 들어간다',
+    caption: '계산 예시: 켰을 때 측정소음도를 57dB(A)로 고정하고 공정시험기준의 보정식 10 × log₁₀(1 − 10^(−d ÷ 10))으로 그렸어요. 차이가 10dB 이상인 구간(배경 47 이하)은 규정대로 보정하지 않아 57이에요. 차이가 3dB 미만인 구간(배경 54 초과)은 다시 재야 해서 그리지 않았어요. 55는 주거지역 사업장(기타)의 주간 규제기준이고, 최종값을 반올림해 견주므로 55.3은 55로 봐서 기준 이하예요.',
+    svg: chart({w: 800, title: '똑같이 57dB(A)이 찍혀도 실외기 소리는 배경에 따라 달라요', x: [44, 56], y: [52, 59],
+      xTicks: [44, 46, 48, 50, 52, 54].map(v => [v]), yTicks: [52, 53, 54, 55, 56, 57, 58, 59],
+      xLabel: '실외기를 껐을 때 배경소음도 dB(A)', yLabel: '실외기만의 소리 dB(A)',
+      series: [{label: '보정한 실외기 소리', color: C.navy, pts: range(44, 54, 0.1).map(b => [b, 57 - b >= 9.95 ? 57 : 57 + 10 * Math.log10(1 - 10 ** (-(57 - b) / 10))])},
+        {label: '주간 규제기준 55', color: C.amber, dash: true, pts: [[44, 55], [56, 55]]}],
+      notes: [[45, 57, '배경 45 → 57'], [50, 56.03, '배경 50 → 56.0'], [52, 55.35, '배경 52 → 55.3'], [54, 53.98, '배경 54 → 54.0']]})
+  }],
   'newborn-hearing-screening-refer': [{
     file: 'newborn-hearing-screening-refer-rates.svg', after: 1,
     alt: '국내 신생아 청각선별검사 재검 비율 막대그래프. 건강한 아기는 AABR 1.1%, AOAE 2.9%. 신생아집중치료실 5일 이상 입원 아기는 AABR 6.8%, AOAE 11.3%',
