@@ -11,6 +11,8 @@
 - `quality.mjs`: 발행 전 글 품질 검사(`node quality.mjs <slug>`). 자료를 옮겨 읽는 문장 비율(10% 이하), 본문 안 관련 글 링크(2개 이상), note 출처 나열, 출처 수, 분량을 봅니다. slug 없이 실행하면 전체 요약.
 - `audit.mjs`: 공개 사이트 점검(`node audit.mjs`) — 깨진 링크·제목·대표 주소·애드센스 코드·ads.txt·사이트맵 누락.
 - `tool.js`: 데시벨 계산기(두 소리 합치기, 거리 감쇠, NIOSH 노출 시간).
+- `room.js`: 룸 모드 계산기(`/tools/room-modes/`, 축 모드·마디·겹침 표시). 계산기 목록 `/tools/`, 주제 목록 `/topics/`.
+- 2026-12-14 애드센스 '가치가 별로 없는 콘텐츠' 거절(ads.txt는 승인) 뒤 같은 틀을 줄임(2026-12-17): 콜론 제목 없앰, 소제목 번호는 화면에서 뺌(build.mjs `head`), note·faq는 비어 있으면 상자를 안 그림, '함께 읽으면 좋은 글'은 본문 링크 → 같은 분류 역링크 → 같은 분류 가까운 날짜 순. 재신청은 사용자가 직접(2027-01 중순 이후 권장).
 - 빌드: `node build.mjs && node optimize.mjs` → `dist/` (git에는 안 올림, Actions가 빌드). 페이지·사이트맵(xml·html)·RSS·ads.txt·CNAME·.nojekyll·애드센스 코드가 자동으로 들어갑니다.
 - 미리보기: `NO_BASE=1 node optimize.mjs` 뒤 `python -m http.server 8799 --directory dist`
 

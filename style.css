@@ -4,3 +4,4 @@
 nav a{white-space:nowrap}@media(max-width:720px){header nav{justify-content:flex-start;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;font-size:13px}header nav::-webkit-scrollbar{display:none}}
 .brand-symbol svg{width:78%;height:78%}
 .article-layout article section p a,.article-layout .lead a,.article-layout .faq a{color:var(--green);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+.rm-warn td{background:#fbf1dc}
