@@ -49,6 +49,13 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'otitis-media-with-effusion-child': [{
+    file: 'otitis-media-with-effusion-15db.svg', after: 4,
+    alt: '평소 평균 청력이 5, 10, 15, 20dB인 아이에게 삼출성 중이염의 평균 청력 저하 15dB을 더한 계산 예시 막대그래프. 각각 20, 25, 30, 35dB이 되며 국가건강정보포털 기준 25dB 이하가 정상, 26~40dB이 경도',
+    caption: '계산 예시: 평소 평균 청력(dB HL)에 미국가정의학회지 지침 요약의 평균 청력 저하 10~15dB 중 큰 값 15dB을 그대로 더했어요. 국가건강정보포털 유소아 난청 기준으로 25dB 이하는 정상, 26~40dB은 경도예요. 실제 저하 폭은 아이마다 달라 청력검사로만 알 수 있어요.',
+    svg: bars({w: 900, title: '평소 청력에 15dB을 더하면 (dB HL, 계산 예시 · 25 이하 정상, 26~40 경도)', labels: ['평소', '+15dB'], max: 40,
+      groups: [['평소 5dB', 5, 20], ['평소 10dB', 10, 25], ['평소 15dB', 15, 30], ['평소 20dB', 20, 35]]})
+  }],
   'background-noise-correction': [{
     file: 'background-noise-correction-same-57db.svg', after: 3,
     alt: '켰을 때 값이 57dB(A)로 같을 때 배경소음도에 따른 실외기 소리 그래프. 배경 47 이하면 57, 50이면 56.0, 52면 55.3, 54면 54.0dB(A)로 내려가 주간 기준 55 아래로 들어간다',
