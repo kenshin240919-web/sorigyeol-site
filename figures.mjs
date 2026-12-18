@@ -49,6 +49,16 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'air-water-acoustic-impedance': [{
+    file: 'acoustic-impedance-transmission-loss.svg', after: 3,
+    alt: '두 물질의 음향 임피던스 비율(1~10,000배, 로그 축)에 따라 경계를 넘어가는 소리 에너지가 몇 dB 줄어드는지 그린 곡선. 2배 0.5dB, 4.6배(근육과 뼈) 2.3dB, 30배(물과 강철) 9dB, 3,850배(공기와 물) 29.8dB',
+    caption: '계산 예시: 수직으로 들어올 때의 투과율 T = 4r ÷ (1 + r)²를 dB로 바꾼 값(10 × log₁₀T)이에요. r은 두 임피던스의 비율이고, 점의 물질 값은 HyperPhysics 표(공기 0.0004, 근육 1.70, 머리뼈 7.8, 물 1.54, 단위 10⁶ Rayl)에서 가져왔어요. 물·강철 점은 비파괴검사 자료의 반사 88%에 맞는 비율 30배로 찍었어요. 비율이 10배 커질 때마다 손실이 약 10dB씩 늘어나요.',
+    svg: chart({title: '임피던스 비율이 커질수록 경계에서 잃는 소리 (dB, 계산 예시)', x: [1, 10000], xLog: true, y: [-35, 0],
+      xTicks: [[1], [10], [100], [1000, '1,000'], [10000, '10,000']], yTicks: [[0, '0'], [-10, '-10'], [-20, '-20'], [-30, '-30']],
+      xLabel: '두 물질의 음향 임피던스 비율 (배, 로그 축)', yLabel: '넘어가는 소리 (dB)',
+      series: [{label: '투과 손실 10·log₁₀(4r/(1+r)²)', color: C.navy, pts: logRange(1, 10000).map(r => [r, 10 * Math.log10(4 * r / (1 + r) ** 2)])}],
+      notes: [[2, -0.5, '2배 −0.5dB'], [4.6, -2.3, '근육·뼈 −2.3dB'], [30, -9.0, '물·강철 −9dB'], [3850, -29.8, '공기·물 −29.8dB', 'end']]})
+  }],
   'otitis-media-with-effusion-child': [{
     file: 'otitis-media-with-effusion-15db.svg', after: 4,
     alt: '평소 평균 청력이 5, 10, 15, 20dB인 아이에게 삼출성 중이염의 평균 청력 저하 15dB을 더한 계산 예시 막대그래프. 각각 20, 25, 30, 35dB이 되며 국가건강정보포털 기준 25dB 이하가 정상, 26~40dB이 경도',
