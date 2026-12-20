@@ -5,3 +5,4 @@ nav a{white-space:nowrap}@media(max-width:720px){header nav{justify-content:flex
 .brand-symbol svg{width:78%;height:78%}
 .article-layout article section p a,.article-layout .lead a,.article-layout .faq a{color:var(--green);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
 .rm-warn td{background:#fbf1dc}
+.hero-copy>p:has(+.hero-trust){margin-bottom:12px}.hero-copy>.hero-trust{font-size:14px;font-weight:600;color:var(--green);line-height:1.6;margin:0 0 24px;padding-left:12px;border-left:3px solid var(--yellow)}.hero-calc{margin-top:14px;background:#fff;color:var(--green);border:1px solid var(--green);gap:10px}.hero-calc:hover{background:var(--light)}.hero .quick{font-size:13px}@media(max-width:720px){.hero-copy>.hero-trust{font-size:13px}.hero-calc{display:flex}.hero .quick{font-size:12px}.hero .quick a{padding:6px 11px}}
