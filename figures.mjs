@@ -66,6 +66,17 @@ export const figures = {
     svg: bars({w: 900, title: '평소 청력에 15dB을 더하면 (dB HL, 계산 예시 · 25 이하 정상, 26~40 경도)', labels: ['평소', '+15dB'], max: 40,
       groups: [['평소 5dB', 5, 20], ['평소 10dB', 10, 25], ['평소 15dB', 15, 30], ['평소 20dB', 20, 35]]})
   }],
+  'classroom-noise-55db-teacher-voice': [{
+    file: 'classroom-voice-needed-by-grade.svg', after: 2,
+    alt: '교실 소음이 커질수록 필요한 목소리도 같이 커지는 그래프. 소음 55dB(A)에서 1학년은 70.5, 3학년은 67.5, 6학년은 63.5dB(A)이 필요하고, 국내 수업 평균 목소리 65.1dB(A)은 6학년 선만 넘는다',
+    caption: '계산 예시: 소음에 학년별로 필요한 차이(1학년 15.5, 3학년 12.5, 6학년 8.5dB, Bradley·Sato 2004)를 더해 그렸어요. 점선은 국내 수업 27개에서 학생 자리에 들린 목소리 평균 65.1dB(A)이에요. 점선이 학년 선보다 위에 있는 구간이 낱말 95%를 알아듣는 조건이에요.',
+    svg: chart({w: 980, title: '소음이 커지면 아이 자리에 필요한 목소리도 커져요', x: [30, 60], y: [35, 80],
+      xTicks: [30, 35, 40, 45, 50, 55, 60].map(v => [v]), yTicks: [40, 50, 60, 70, 80],
+      xLabel: '아이 자리의 소음 dB(A)', yLabel: '필요한 목소리 dB(A)',
+      series: [{label: '1학년 (+15.5dB)', color: C.navy, pts: [[30, 45.5], [60, 75.5]]}, {label: '3학년 (+12.5dB)', color: C.teal, pts: [[30, 42.5], [60, 72.5]]},
+        {label: '6학년 (+8.5dB)', color: C.amber, pts: [[30, 38.5], [60, 68.5]]}, {label: '국내 평균 목소리 65.1', color: C.muted, dash: true, pts: [[30, 65.1], [60, 65.1]]}],
+      notes: [[55, 70.5, '소음 55 → 70.5', 'end'], [45, 60.5, '소음 45 → 60.5', 'end'], [35, 50.5, '소음 35 → 50.5', 'end']]})
+  }],
   'background-noise-correction': [{
     file: 'background-noise-correction-same-57db.svg', after: 3,
     alt: '켰을 때 값이 57dB(A)로 같을 때 배경소음도에 따른 실외기 소리 그래프. 배경 47 이하면 57, 50이면 56.0, 52면 55.3, 54면 54.0dB(A)로 내려가 주간 기준 55 아래로 들어간다',
