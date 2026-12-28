@@ -49,6 +49,17 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'occupational-hearing-loss-40db': [{
+    file: 'occupational-hearing-loss-6bunbeop.svg', after: 2,
+    alt: '500·1000·2000Hz가 모두 10, 20, 30dB인 귀에서 4000Hz 값이 0에서 100dB로 나빠질 때 6분법 평균. 10dB 귀는 최대 25dB, 20dB 귀는 최대 33.3dB이라 40dB 선에 닿지 못하고, 30dB 귀는 4000Hz가 90dB일 때 선에 닿는다',
+    caption: '계산 예시: 500·1000·2000Hz 값(m)이 같다고 놓고 6분법 (5m + 4000Hz 값) ÷ 6으로 그렸어요. 점선은 산재보험법 시행령 별표 3의 40dB이에요. 실제 귀는 세 칸의 값이 서로 다르니 내 검사표의 네 값을 식에 넣어 보세요.',
+    svg: chart({w: 940, title: '4000Hz만 나빠져서는 40dB 선에 닿지 않아요', x: [0, 100], y: [0, 50],
+      xTicks: [0, 20, 40, 60, 80, 100].map(v => [v]), yTicks: [0, 10, 20, 30, 40, 50],
+      xLabel: '4000Hz 청력 역치 (dB)', yLabel: '6분법 평균 (dB)',
+      series: [...[[30, C.navy], [20, C.teal], [10, C.amber]].map(([m, color]) => ({label: '나머지 세 칸 ' + m + 'dB', color, pts: [[0, 5 * m / 6], [100, (5 * m + 100) / 6]]})),
+        {label: '산재 기준 40dB', color: C.muted, dash: true, pts: [[0, 40], [100, 40]]}],
+      notes: [[90, 40, '4000Hz 90dB에서 40dB', 'end'], [100, 33.33, '최대 33.3dB', 'end'], [100, 25, '최대 25dB', 'end']]})
+  }],
   'air-water-acoustic-impedance': [{
     file: 'acoustic-impedance-transmission-loss.svg', after: 3,
     alt: '두 물질의 음향 임피던스 비율(1~10,000배, 로그 축)에 따라 경계를 넘어가는 소리 에너지가 몇 dB 줄어드는지 그린 곡선. 2배 0.5dB, 4.6배(근육과 뼈) 2.3dB, 30배(물과 강철) 9dB, 3,850배(공기와 물) 29.8dB',
