@@ -49,6 +49,14 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'bell-beating-boshingak': [{
+    file: 'bell-beating-depth.svg', after: 4,
+    alt: '64.18Hz와 64.52Hz 두 음이 겹칠 때 12초 동안의 크기 변화. 두 음의 진폭이 2배 차이면 2.94초마다 9.5dB씩 오르내리고, 10배 차이면 같은 간격으로 1.7dB만 오르내린다',
+    caption: '계산 예시: 두 음의 차이를 0.34Hz로 놓고 합친 진폭 √(1 + r² + 2r·cos(2π × 0.34 × 시간))을 dB로 바꿔 그렸어요. r은 작은 음 ÷ 큰 음이고, 세로축 0dB은 가장 커진 순간이에요. 종소리가 점점 작아지는 것은 넣지 않았어요.',
+    svg: chart({title: '간격은 같아도 울렁임의 깊이는 달라요', x: [0, 12], y: [-12, 2], xTicks: range(0, 12, 2).map(v => [v]), yTicks: [-12, -9, -6, -3, 0], xLabel: '시간 (초)', yLabel: '가장 클 때와 비교 (dB)',
+      series: [[0.5, C.navy, '두 음이 2배 차이'], [0.1, C.amber, '두 음이 10배 차이 (1.7dB)']].map(([r, color, label]) => ({label, color, pts: range(0, 12, 0.05).map(s => [s, 20 * Math.log10(Math.sqrt(1 + r * r + 2 * r * Math.cos(2 * Math.PI * 0.34 * s)) / (1 + r))])})),
+      notes: [[2.94, 0, '2.94초'], [4.41, -9.54, '−9.5dB']]})
+  }],
   'occupational-hearing-loss-40db': [{
     file: 'occupational-hearing-loss-6bunbeop.svg', after: 2,
     alt: '500·1000·2000Hz가 모두 10, 20, 30dB인 귀에서 4000Hz 값이 0에서 100dB로 나빠질 때 6분법 평균. 10dB 귀는 최대 25dB, 20dB 귀는 최대 33.3dB이라 40dB 선에 닿지 못하고, 30dB 귀는 4000Hz가 90dB일 때 선에 닿는다',
