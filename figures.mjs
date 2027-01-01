@@ -49,6 +49,16 @@ function audioBands({w = 720, h = 460, title, bands, box}) {
 }
 
 export const figures = {
+  'aircraft-noise-lden-61-airport-zone': [{
+    file: 'aircraft-noise-lden-night-flights.svg', after: 1,
+    alt: '하루 100편 가운데 저녁이나 밤으로 옮긴 편수에 따른 Lden. 모두 낮이면 60.6dB, 밤 10편이면 63.4dB, 밤 30편이면 66.3dB, 밤 50편이면 68.0dB이고, 저녁은 50편을 옮겨도 63.8dB이다',
+    caption: '계산 예시: 한 대의 소음노출레벨(LAE)을 90dB, 하루 편수를 100편으로 묶어 두고 낮 비행을 저녁이나 밤으로 옮겼을 때를 국내 항공기 소음 측정방법의 Lden 식으로 그렸어요. 점선은 소음대책지역이 시작되는 61dB(A)이에요.',
+    svg: chart({w: 820, title: '하루 100편은 그대로, 나는 시간만 바꿨을 때', x: [0, 50], y: [58, 70], xTicks: range(0, 50, 10).map(v => [v]), yTicks: [58, 60, 62, 64, 66, 68, 70],
+      xLabel: '100편 가운데 옮긴 편수', yLabel: 'Lden dB(A)',
+      series: [...[[10, C.navy, '밤 (22~07시)으로 옮김'], [10 ** 0.5, C.amber, '저녁 (19~22시)으로 옮김']].map(([k, color, label]) => ({label, color, pts: range(0, 50, 1).map(v => [v, 90 + 10 * Math.log10(100 - v + k * v) - 10 * Math.log10(86400)])})),
+        {label: '소음대책지역 시작 61dB', color: C.muted, dash: true, pts: [[0, 61], [50, 61]]}],
+      notes: [[10, 63.42, '밤 10편 63.4dB', 'end'], [30, 66.32, '밤 30편 66.3dB', 'end'], [50, 63.81, '저녁 50편 63.8dB', 'end']]})
+  }],
   'bell-beating-boshingak': [{
     file: 'bell-beating-depth.svg', after: 4,
     alt: '64.18Hz와 64.52Hz 두 음이 겹칠 때 12초 동안의 크기 변화. 두 음의 진폭이 2배 차이면 2.94초마다 9.5dB씩 오르내리고, 10배 차이면 같은 간격으로 1.7dB만 오르내린다',
